@@ -96,6 +96,10 @@ body{overflow-x:clip}
 #slam .k{position:relative;font:900 13px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:#000000;margin-bottom:18px;display:block;text-align:center}
 #slam .w{position:relative;display:block;font:900 clamp(46px,14vw,210px)/.88 var(--display);letter-spacing:-.055em;text-transform:uppercase;color:#000000;text-align:center;text-wrap:balance;
   padding-inline:16px;animation:slamIn 1.25s cubic-bezier(.2,1.4,.3,1) both}
+#slam .e{position:relative;display:block;text-align:center;font-size:clamp(72px,min(17vw,26vh),210px);line-height:1.05;margin-bottom:14px;
+  filter:drop-shadow(0 10px 0 rgba(0,0,0,.25));animation:emo 1.3s cubic-bezier(.2,1.5,.3,1) both}
+@keyframes emo{0%{transform:translateY(-110vh) rotate(-50deg) scale(.6)}30%{transform:translateY(0) rotate(0) scale(1)}45%{transform:scale(1.3) rotate(10deg)}62%{transform:scale(.95) rotate(-8deg)}80%{transform:scale(1.1) rotate(4deg)}100%{transform:scale(1.08) rotate(0)}}
+#slam .w{font-size:clamp(40px,min(12vw,17vh),180px)}
 @keyframes slamIn{0%{transform:scale(7) rotate(-14deg);opacity:0}28%{transform:scale(1) rotate(-4deg);opacity:1}100%{transform:scale(1.08) rotate(-4deg);opacity:1}}
 #spinBtn{display:grid;place-content:center;justify-items:center;gap:.25em;padding:0;font-size:clamp(10px,2.1vw,17px)}
 #spinBtn svg{width:3.3em;height:3.25em;display:block}
@@ -231,7 +235,7 @@ html,body{margin:0}
       <details id="dCons">
         <summary>Consignas de la ruleta</summary>
         <div class="dbody">
-          <p class="hint">Una por renglón, con el formato <code>Título | Qué hay que hacer</code>. Si escribís "30 segundos", el memo trae cronómetro.</p>
+          <p class="hint">Una por renglón, con el formato <code>Título | Qué hay que hacer</code>. Si escribís "30 segundos", el memo trae cronómetro. Para elegir el emoji de una consigna nueva, ponelo al principio del título.</p>
           <textarea id="consTxt" spellcheck="false"></textarea>
           <div class="row">
             <button class="btn" id="saveCons" type="button">Guardar consignas</button>
@@ -278,7 +282,7 @@ html,body{margin:0}
   </div>
 </div>
 <div id="flash" aria-hidden="true"></div>
-<div id="slam" hidden aria-hidden="true"><div><span class="k">Salió</span><span class="w" id="slamW"></span></div></div>
+<div id="slam" hidden aria-hidden="true"><div><span class="e" id="slamE"></span><span class="k">Salió</span><span class="w" id="slamW"></span></div></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
 <script>
@@ -307,6 +311,16 @@ var DEFAULTS = [
  ["Otro lo abre","Tapate los ojos y elegí a alguien para que abra tu regalo. Adiviná qué es por las reacciones del grupo."],
  ["Zafaste","Abrí tu regalo tranquilo y mostralo. No pasa nada más: es tuyo, por ahora."]
 ];
+var EMOJI = {
+ "robo":"🥷","robo a la vista":"👀","cambio obligado":"🔄","a la derecha":"👉","todos rotan":"🌀","cambio ajeno":"🔀",
+ "duelo":"✂️","ofertas":"🤝","el grupo decide":"🗳️","tocar y elegir":"🤲","de la pila":"📦","dos regalos":"🎁🎁",
+ "blindado":"🛡️","venganza":"😈","cerrado":"🔒","quién lo trajo":"🕵️","adiviná antes":"🔮","ojos cerrados":"🙈",
+ "apuestas":"🎲","otro lo abre":"🫣","zafaste":"😎"
+};
+function emojiFor(c){
+  var m = c.t.match(/^\s*((?:\p{Extended_Pictographic}|️|‍)+)/u);
+  return m ? m[1] : (EMOJI[c.t.trim().toLowerCase()] || "🎁");
+}
 var COLORS = ["#ff4901","#f2f2f2","#1a1a1a","#ffe61c"];
 var JOKES = [
  "Consultando con Recursos Humanos…","Pidiendo tres presupuestos a Compras…","Esperando que alguien apruebe el ticket…",
@@ -512,7 +526,7 @@ function land(idx){
   if (kind === "alarm") siren(); else if (kind === "calm") sadTrombone(); else fanfare();
   // 2) el título a pantalla completa
   setTimeout(function(){
-    var s = $("slam"); s.className = kind; $("slamW").textContent = c.t; s.hidden = false;
+    var s = $("slam"); s.className = kind; $("slamE").textContent = emojiFor(c); $("slamW").textContent = c.t.replace(/^\s*(?:\p{Extended_Pictographic}|️|‍)+\s*/u, ""); s.hidden = false;
     beep(70,0.5,"sawtooth",0.16); fireworks(4);
   }, 750);
   // 3) el memo, con confeti
