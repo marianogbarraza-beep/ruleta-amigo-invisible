@@ -187,7 +187,7 @@ html,body{margin:0}
   <header>
     <div class="eyebrow">Gerencia de Festejos · Fin de año 2026</div>
     <h1>La Ruleta del <em>Amigo Invisible</em></h1>
-    <p class="sub">Agarrás tu regalo, girás la ruleta y cumplís lo que diga el memo. Si la consigna no se puede cumplir (nadie más tiene regalo o no queda pila), abrís el tuyo y listo.</p>
+    <p class="sub">Todos arrancan con un regalo cerrado en la mano. Cuando te toca, girás la ruleta y cumplís lo que diga el memo. Al final de tu turno, tu regalo queda abierto, salvo que el memo diga otra cosa.</p>
   </header>
 
   <div class="main">
@@ -210,7 +210,7 @@ html,body{margin:0}
     <div class="side">
       <div class="turn">
         <span class="lab" id="turnLab">Ahora gira</span>
-        <span class="who" id="who">Quien tenga el regalo en la mano</span>
+        <span class="who" id="who">El primero que se anime</span>
         <span class="next" id="next">Cargá los nombres abajo si querés que la ruleta arme el orden.</span>
       </div>
 
@@ -290,17 +290,17 @@ html,body{margin:0}
 "use strict";
 var DEFAULTS = [
  ["Robo","Robale el regalo a quien quieras, esté abierto o cerrado. Esa persona se queda con el tuyo."],
- ["Robo a la vista","Podés robar un regalo que ya esté abierto y dejar el tuyo a cambio. Si ninguno te gusta, te quedás con el tuyo."],
+ ["Robo a la vista","Podés robar un regalo que ya esté abierto y dejar el tuyo a cambio. Si ninguno te gusta o todavía no hay abiertos, te quedás con el tuyo."],
  ["Cambio obligado","Tenés que cambiar tu regalo con otra persona, sí o sí. Vos elegís con quién."],
  ["A la derecha","Cambiá tu regalo con la persona que tenés a tu derecha. No se discute."],
- ["Todos rotan","Todos los que ya tienen regalo se lo pasan a la persona de su izquierda. Vos también."],
- ["Cambio ajeno","Elegí a dos personas que ya tengan regalo: se los intercambian entre ellas. Vos te quedás con el tuyo."],
- ["Duelo","Elegí a alguien que ya tenga regalo y jueguen a piedra, papel o tijera. El que gana elige con cuál de los dos regalos se queda."],
+ ["Todos rotan","Todos le pasan su regalo a la persona de su izquierda, esté abierto o cerrado. Vos también."],
+ ["Cambio ajeno","Elegí a dos personas: se intercambian los regalos entre ellas. Vos te quedás con el tuyo."],
+ ["Duelo","Elegí a un rival y jueguen a piedra, papel o tijera. El que gana elige con cuál de los dos regalos se queda."],
  ["Ofertas","Abrí tu regalo y mostralo. El que lo quiera te ofrece el suyo a cambio. Vos decidís si aceptás alguna oferta o te lo quedás."],
  ["El grupo decide","Abrí tu regalo. El grupo vota a mano alzada si te lo quedás o lo cambiás. Si gana cambiar, vos elegís con quién."],
  ["Tocar y elegir","Elegí a alguien que tenga el regalo cerrado. Tocá los dos paquetes sin abrirlos y quedate con el que prefieras."],
- ["De la pila","Podés devolver tu regalo a la pila y agarrar otro sin abrir. Si cambiás, no hay vuelta atrás."],
- ["Dos regalos","Agarrá un segundo regalo de la pila. Abrí los dos, quedate con el que más te guste y devolvé el otro a la pila."],
+ ["A dedo","Cerrá los ojos, da tres vueltas en el lugar y señalá con el dedo. Cambiás tu regalo con la persona a la que apuntaste."],
+ ["Sin mirar","Cerrá los ojos. El grupo te pone adelante tres regalos cerrados, y uno es el tuyo. Elegí uno sin mirar: ese es tu regalo."],
  ["Blindado","Abrí tu regalo. Queda blindado: nadie te lo puede robar ni cambiar en lo que queda del juego."],
  ["Venganza","Abrí tu regalo. Si más adelante alguien te lo roba o te lo cambia, podés robarle el regalo a cualquiera. Vale una sola vez."],
  ["Cerrado","No podés abrir tu regalo hasta que hayan girado todos. Si te lo roban, se lo llevan cerrado."],
@@ -313,7 +313,7 @@ var DEFAULTS = [
 ];
 var EMOJI = {
  "robo":"🥷","robo a la vista":"👀","cambio obligado":"🔄","a la derecha":"👉","todos rotan":"🌀","cambio ajeno":"🔀",
- "duelo":"✂️","ofertas":"🤝","el grupo decide":"🗳️","tocar y elegir":"🤲","de la pila":"📦","dos regalos":"🎁🎁",
+ "duelo":"✂️","ofertas":"🤝","el grupo decide":"🗳️","tocar y elegir":"🤲","a dedo":"👆","sin mirar":"🤞",
  "blindado":"🛡️","venganza":"😈","cerrado":"🔒","quién lo trajo":"🕵️","adiviná antes":"🔮","ojos cerrados":"🙈",
  "apuestas":"🎲","otro lo abre":"🫣","zafaste":"😎"
 };
@@ -470,7 +470,7 @@ function setStatus(html){ $("status").innerHTML = html; }
 function current(){ return state.players.length && state.turn < state.players.length ? state.players[state.turn] : null; }
 function renderTurn(){
   var p = state.players, who = $("who"), next = $("next"), lab = $("turnLab");
-  if (!p.length){ lab.textContent = "Ahora gira"; who.textContent = "Quien tenga el regalo en la mano"; next.textContent = "Cargá los nombres abajo si querés que la ruleta arme el orden."; }
+  if (!p.length){ lab.textContent = "Ahora gira"; who.textContent = "El primero que se anime"; next.textContent = "Cargá los nombres abajo si querés que la ruleta arme el orden."; }
   else if (state.turn >= p.length){ lab.textContent = "Acta de cierre"; who.textContent = "Giraron todos"; next.textContent = "Se levanta la sesión. A brindar."; }
   else { lab.textContent = "Ahora gira ("+(state.turn+1)+" de "+p.length+")"; who.textContent = p[state.turn];
     next.textContent = state.turn+1 < p.length ? "Después viene "+p[state.turn+1]+". Andá precalentando." : "Último turno de la noche."; }
@@ -542,7 +542,7 @@ function esc(s){ return String(s).replace(/[&<>"]/g,function(ch){ return {"&":"&
 var tInt = null;
 function openMemo(c){
   $("mNum").textContent = "N.º 2026-" + String(state.memo).padStart(3,"0");
-  $("mTo").textContent = current() || "quien tiene el regalo en la mano";
+  $("mTo").textContent = current() || "quien acaba de girar";
   $("mTitle").textContent = c.t; $("mBody").textContent = c.d;
   $("mCc").textContent = CCS[Math.floor(Math.random()*CCS.length)];
   $("stamp").textContent = /zafaste/i.test(c.t) ? "INDULTO" : "OBLIGATORIO";
