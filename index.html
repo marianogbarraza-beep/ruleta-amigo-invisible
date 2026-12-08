@@ -6,22 +6,20 @@
 <meta name="robots" content="noindex">
 <title>Ruleta del Amigo Invisible</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Bungee&family=Permanent+Marker&family=Rubik+Spray+Paint&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Archivo:wght@400;500;600;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Covered+By+Your+Grace&display=swap">
 <style>
-/* Layout: una kermesse de oficina de noche. La ruleta manda a la izquierda, el tablero de turnos a la derecha,
-   y cada consigna sale impresa como memo interno sellado. Colores de fruta abrillantada de pan dulce. */
+/* Layout: la ruleta manda a la izquierda y el tablero de turnos a la derecha; cada consigna sale en una tarjeta. */
 :root{
-  color-scheme: dark;
-  /* Paleta: negro, blanco, naranja #ff4901 y un toque de amarillo; Inter bien pesada. */
-  --bg:#0d0d0f; --bg-deep:#000000; --panel:#17171a; --line:#3a3a40;
-  --fg:#ffffff; --muted:#b9b9c2;
-  --ink:#000000; --paper:#f4efe2; --paper-line:#d9d9d9;
-  --cherry:#ff4901; --orange:#ff4901; --yellow:#ffe61c; --mint:#19e3ff; --pink:#ff2e93;
-  --display:"Bungee",Impact,"Arial Black",sans-serif;
-  --tag:"Permanent Marker","Comic Sans MS",cursive;
-  --spray:"Rubik Spray Paint","Bungee",Impact,sans-serif;
-  --body:"Inter","Helvetica Neue",Arial,sans-serif;
-  --mono:"Inter","Helvetica Neue",Arial,sans-serif;
+  color-scheme: light;
+  /* Paleta tomada del portfolio: papel, tinta, azul, rojo y amarillo. */
+  --bg:#f1eee6; --bg-deep:#ffffff; --panel:#ffffff; --line:#c9c6bc;
+  --fg:#121216; --muted:#6a6a70;
+  --ink:#121216; --paper:#ffffff; --paper-line:#d9d9d9;
+  --cherry:#e8452c; --orange:#e8452c; --yellow:#ffd21f; --mint:#1f3fd8; --pink:#1f3fd8;
+  --display:"Bagel Fat One","Arial Black",Impact,sans-serif;
+  --hand:"Covered By Your Grace","Segoe Print","Bradley Hand",cursive;
+  --body:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
 }
 h1,#spinBtn,.turn .who,.meter .n,.memo h2,.stamp,.timer .t{font-weight:400!important;letter-spacing:0}
 *{box-sizing:border-box}
@@ -176,56 +174,65 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);border-top:1.5p
 .memo .btn.ok{background:var(--mint)}
 .shame{font-family:var(--mono);font-size:12.5px;color:var(--cherry);margin:10px 0 0;min-height:1.2em}
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
-/* ================= GRAFFITI =================
-   Pared oscura con aerosol, letras throw-up (relleno + borde negro + sombra dura),
-   stickers pegados torcidos y marcador para lo escrito a mano. */
+/* ================= TEMA =================
+   Papel claro con grano (shader), display gordo azul, nota a mano en rojo y UI en mono. */
 #wall{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.eyebrow{font-family:var(--tag);font-size:19px;letter-spacing:.01em;text-transform:none;color:var(--yellow);rotate:-2deg;transform-origin:left center;width:fit-content}
-h1{font-size:clamp(34px,7vw,88px);line-height:.95;text-transform:uppercase;color:#ffffff;-webkit-text-stroke:.03em #000000;paint-order:stroke fill;text-shadow:.05em .05em 0 #000000,.1em .1em 0 var(--pink);margin-top:6px}
-h1 em{display:block;width:fit-content;color:var(--orange);text-shadow:.05em .05em 0 #000000,.1em .1em 0 var(--yellow);rotate:-2deg;transform-origin:left center}
-.drips{display:block;width:min(78%,560px);height:auto;margin:-2px 0 2px 6px;overflow:visible}
-.sub{font-size:17px;color:var(--fg);max-width:60ch}
-.status{font-family:var(--tag);font-size:19px;color:var(--fg)}
-.status b{color:var(--yellow);font-weight:400}
-.stage::before{background:radial-gradient(circle, rgba(255,46,147,.55), rgba(25,227,255,.2) 55%, transparent 70%)}
-#spinBtn{letter-spacing:0}
-/* sticker "hola, mi nombre es" */
-.turn{background:#ffffff;border:3px solid #000000;border-radius:16px;padding:0;gap:0;overflow:hidden;rotate:-1.6deg;box-shadow:8px 8px 0 #000000}
-.turn .lab{background:var(--orange);color:#000000;opacity:1;font:400 clamp(17px,2.2vw,23px)/1.1 var(--display);letter-spacing:.01em;padding:13px 18px 11px;border-bottom:3px solid #000000}
-.turn .who{font-family:var(--tag);font-size:clamp(34px,5vw,58px);line-height:1.02;padding:16px 18px 4px}
-.turn .next{padding:2px 18px 16px;opacity:1;color:#333333;font-weight:600}
-.meter{border:3px solid #000000;border-radius:12px;background:var(--yellow);box-shadow:5px 5px 0 #000000;rotate:1.2deg;padding:12px 14px}
-.meter.arr{background:var(--pink);rotate:-1.4deg}
-.meter .n,.meter.left .n,.meter.arr .n{color:#000000;font-size:34px}
-.meter .l{color:#000000;font-weight:600}
-details{border-top:2px dashed var(--line);padding-top:14px}
-summary{font-family:var(--tag);font-weight:400;font-size:23px}
-summary::after{color:var(--pink);font-family:var(--display);font-size:22px}
-.btn{font-family:var(--display);font-weight:400;font-size:14px;text-transform:uppercase;border:3px solid #000000;border-radius:10px;box-shadow:4px 4px 0 #000000;padding:10px 16px}
-.btn:active:not(:disabled){transform:translate(3px,3px);box-shadow:1px 1px 0 #000000}
-.btn.ghost{background:var(--panel);color:#ffffff;border-color:#ffffff;box-shadow:4px 4px 0 var(--pink)}
-.btn.ghost:hover{border-color:#ffffff;background:#26262b}
-.chips li{border-width:2px;font-weight:600}
-.chips li.now{font-family:var(--tag);font-weight:400;font-size:15px;border-color:#000000}
-footer{border-top:2px dashed var(--line)}
-/* memo como afiche pegado con engrudo */
-.memo{background:var(--paper);background-image:none;border:3px solid #000000;border-radius:3px;box-shadow:12px 12px 0 var(--pink)}
-.memo::before{background:var(--mint);opacity:.9;height:30px;width:110px}
-.mhead{line-height:1.75;font-size:13px}
-.memo h2{color:var(--orange);-webkit-text-stroke:.035em #000000;paint-order:stroke fill;text-shadow:.06em .06em 0 #000000;line-height:1;margin:16px 0 14px}
-.stamp{font-family:var(--spray);font-size:30px;border:0;padding:0;color:var(--pink);rotate:8deg;top:20px;right:16px;letter-spacing:.02em}
-.memo .btn.ghost{background:#ffffff;color:#000000;border-color:#000000;box-shadow:4px 4px 0 #000000}
-.memo .btn.ok{background:var(--mint)}
-.shame{font-family:var(--tag);font-size:15px;color:var(--pink)}
-/* pantalla grande */
+body{background:var(--bg)}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(48px,9.4vw,124px);line-height:.9;color:var(--mint);letter-spacing:-.01em;margin-top:4px}
+.pre{display:block;width:fit-content;font:400 clamp(28px,3.8vw,48px)/1 var(--hand);color:var(--cherry);rotate:-4deg;transform-origin:left bottom;margin:0 0 .05em .1em}
+.star{display:inline-block;width:.4em;height:.4em;vertical-align:top;margin:.08em 0 0 .06em}
+.sub{font:400 16px/1.5 var(--body);color:var(--fg);max-width:54ch;margin-top:6px}
+.status{font:500 12px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.status b{color:var(--fg);font-weight:600}
+.stage::before{display:none}
+.bulbs{filter:drop-shadow(0 0 3px #fff6b0) drop-shadow(0 0 9px rgba(255,210,31,.95))}
+.bulbs .bulb{fill:#fffdf0}
+#spinBtn{background:#ffffff}
+#spinBtn:hover:not(:disabled){background:var(--yellow)}
+#spinBtn:disabled{background:#e9e6de}
+.ring{border-color:var(--mint);border-width:5px;box-shadow:none}
+.ring.y{border-color:var(--cherry);box-shadow:none}
+.turn{background:#ffffff;border:1.5px solid var(--ink);border-radius:18px;padding:18px 20px 16px;gap:8px;rotate:0deg;box-shadow:none}
+.turn .lab{font:500 11px/1 var(--mono);letter-spacing:.16em;opacity:1;color:var(--muted)}
+.turn .who{color:var(--mint);font-size:clamp(34px,5vw,60px);line-height:.95}
+.turn .next{font:400 12px/1.5 var(--mono);opacity:1;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.turn .next:empty{display:none}
+.meter{border:1.5px solid var(--ink);border-radius:14px;background:transparent;padding:12px 16px}
+.meter .n,.meter.left .n,.meter.arr .n{color:var(--fg);font-size:34px}
+.meter .l{font:500 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+details{border-top:1.5px solid var(--ink);padding-top:14px}
+summary{font:600 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+summary::after{color:var(--fg);font:400 18px/1 var(--mono)}
+.hint{font-size:14px;color:var(--muted)}
+textarea{background:#ffffff;color:var(--fg);border:1.5px solid var(--ink);border-radius:12px;font:13px/1.6 var(--mono)}
+.btn{font:600 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;border:1.5px solid var(--ink);border-radius:999px;padding:12px 18px;background:var(--ink);color:#ffffff;box-shadow:none}
+.btn:active:not(:disabled){transform:scale(.97);box-shadow:none}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--ink)}
+.btn.ghost:hover{background:#ffffff;border-color:var(--ink)}
+.btn.ok,.memo .btn.ok{background:var(--mint);border-color:var(--mint);color:#ffffff}
+.chips li{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--line);color:var(--muted);padding:6px 10px}
+.chips li.now{background:var(--ink);border-color:var(--ink);color:#ffffff;font-weight:600}
+label.check input{accent-color:var(--mint)}
+.overlay{background:rgba(18,18,22,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.memo{background:#ffffff;background-image:none;border:1.5px solid var(--ink);border-radius:22px;box-shadow:0 30px 80px rgba(18,18,22,.28);padding:28px 28px 24px}
+.memo::before{display:none}
+.mhead{font:500 11px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.memo h2{color:var(--mint);font-size:clamp(38px,8vw,64px);line-height:.95;margin:10px 0 14px}
+.memo p.body{font:500 19px/1.45 var(--body);color:var(--fg);margin-bottom:22px}
+.memo .btn.ghost{color:var(--fg);border-color:var(--ink);background:transparent}
+.timer .t{color:var(--fg)}
+.timer .t.end{color:var(--cherry)}
+.shame{font:500 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cherry)}
+#slam{background:var(--mint)}
+#slam.alarm{background:var(--cherry)}
+#slam.calm{background:var(--yellow)}
 #slam>div{position:relative;z-index:1}
-#slam::after{content:"";position:absolute;inset:0;background:radial-gradient(circle, rgba(0,0,0,.22) 2px, transparent 2.6px) 0 0/16px 16px;
+#slam::after{content:"";position:absolute;inset:0;background:radial-gradient(circle, rgba(0,0,0,.2) 2px, transparent 2.6px) 0 0/16px 16px;
   -webkit-mask-image:linear-gradient(transparent 35%, #000000);mask-image:linear-gradient(transparent 35%, #000000)}
-#slam .k{font:400 clamp(20px,3vw,34px)/1 var(--tag);letter-spacing:0;text-transform:none;rotate:-3deg}
-#slam .w{font-weight:400;letter-spacing:0;line-height:.98;color:#ffffff;-webkit-text-stroke:.035em #000000;paint-order:stroke fill;
-  text-shadow:.045em .045em 0 #000000,.1em .1em 0 var(--pink);font-size:clamp(34px,min(10.5vw,16vh),160px)}
-#slam.alarm .w{text-shadow:.045em .045em 0 #000000,.1em .1em 0 var(--orange)}
-#slam.calm .w{color:var(--yellow);text-shadow:.045em .045em 0 #000000,.1em .1em 0 var(--mint)}
+#slam .k{font:400 clamp(28px,4vw,50px)/1 var(--hand);letter-spacing:0;text-transform:none;color:#ffffff;rotate:-4deg;margin-bottom:4px}
+#slam .w{font-weight:400;letter-spacing:0;line-height:.92;color:#ffffff;text-transform:none;font-size:clamp(44px,min(13vw,19vh),200px)}
+#slam.calm .w,#slam.calm .k{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){
   .bulb,.memo,.stamp{animation:none}
 }
@@ -238,49 +245,45 @@ html,body{margin:0}
 <canvas id="wall" aria-hidden="true"></canvas>
 <div class="wrap">
   <header>
-    <div class="eyebrow">Gerencia de Festejos · Fin de año 2026</div>
-    <h1>La Ruleta del <em>Amigo Invisible</em></h1>
-    <svg class="drips" viewBox="0 0 400 62" aria-hidden="true" fill="none" stroke="#ff2e93" stroke-linecap="round">
-      <path d="M8 9 C90 4 210 13 392 7" stroke-width="10"/>
-      <path d="M58 9 V44 M146 9 V27 M252 9 V54 M318 9 V21 M356 9 V36" stroke-width="7"/>
-    </svg>
-    <p class="sub">Todos arrancan con un regalo cerrado en la mano. Cuando te toca, girás la ruleta y cumplís lo que diga el memo. Al final de tu turno, tu regalo queda abierto, salvo que el memo diga otra cosa.</p>
+    <div class="eyebrow">Fin de año 2026</div>
+    <h1><span class="pre">la ruleta del</span>Amigo Invisible<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.2L12 17.6 5.6 21.2 7 14 1.7 9l7.2-.9z" fill="#ffd21f" stroke="#121216" stroke-width="1.5" stroke-linejoin="round"/></svg></h1>
+    <p class="sub">Todos arrancan con un regalo cerrado en la mano. Cuando te toca, girás y cumplís la consigna.</p>
   </header>
 
   <div class="main">
     <div class="stage-col">
       <div class="stage" id="stage">
         <svg class="rim" viewBox="0 0 100 100" aria-hidden="true" id="rim">
-          <circle cx="50" cy="50" r="48.6" fill="#1a1a1a"/>
-          <circle cx="50" cy="50" r="48.6" fill="none" stroke="#ff4901" stroke-width="1.1"/>
+          <circle cx="50" cy="50" r="48.6" fill="#121216"/>
+          <circle cx="50" cy="50" r="48.6" fill="none" stroke="#121216" stroke-width="1.1"/>
         </svg>
         <canvas id="wheel" width="1200" height="1200" role="img" aria-label="Ruleta con las consignas"></canvas>
         <svg class="rim bulbs" viewBox="0 0 100 100" aria-hidden="true" id="bulbs"></svg>
         <div class="pointer" id="pointer" aria-hidden="true">
-          <svg viewBox="-2 -10 44 66"><path d="M20 52 L4 16 A17 17 0 1 1 36 16 Z" fill="#ffffff" stroke="#000000" stroke-width="3.5" stroke-linejoin="round"/><circle cx="20" cy="15" r="5.5" fill="#ff4901" stroke="#000000" stroke-width="2.5"/></svg>
+          <svg viewBox="-2 -10 44 66"><path d="M20 52 L4 16 A17 17 0 1 1 36 16 Z" fill="#ffffff" stroke="#000000" stroke-width="3.5" stroke-linejoin="round"/><circle cx="20" cy="15" r="5.5" fill="#e8452c" stroke="#121216" stroke-width="2.5"/></svg>
         </div>
         <button id="spinBtn" type="button"><span>GIRAR</span></button>
       </div>
-      <div class="status" id="status" aria-live="polite">Tocá <b>GIRAR</b>, o arrastrá la ruleta y soltala con ganas.</div>
+      <div class="status" id="status" aria-live="polite">Tocá <b>GIRAR</b> o arrastrá la ruleta.</div>
     </div>
 
     <div class="side">
       <div class="turn">
         <span class="lab" id="turnLab">Ahora gira</span>
-        <span class="who" id="who">El primero que se anime</span>
-        <span class="next" id="next">Cargá los nombres abajo si querés que la ruleta arme el orden.</span>
+        <span class="who" id="who">Quien quiera empezar</span>
+        <span class="next" id="next">Podés cargar los nombres abajo para sortear el orden.</span>
       </div>
 
       <div class="meters">
         <div class="meter left"><span class="n" id="leftN">0</span><span class="l">consignas en juego</span></div>
-        <div class="meter arr"><span class="n" id="arrN">0</span><span class="l">arrugues registrados en el legajo</span></div>
+        <div class="meter arr"><span class="n" id="arrN">0</span><span class="l">veces que alguien giró de nuevo</span></div>
       </div>
 
       <details id="dPlayers">
         <summary>Quiénes juegan</summary>
         <div class="dbody">
           <p class="hint">Un nombre por renglón (o separados por coma). La ruleta sortea el orden.</p>
-          <textarea id="namesTxt" placeholder="Caro&#10;El Tano&#10;Meli de Compras&#10;Rubén (sistemas)"></textarea>
+          <textarea id="namesTxt" placeholder="Un nombre por renglón"></textarea>
           <div class="row">
             <button class="btn" id="shuffleBtn" type="button">Sortear orden</button>
             <button class="btn ghost" id="clearBtn" type="button">Borrar lista</button>
@@ -303,37 +306,31 @@ html,body{margin:0}
       </details>
 
       <details id="dOpts" open>
-        <summary>Reglas de la casa</summary>
+        <summary>Opciones</summary>
         <div class="dbody">
-          <label class="check"><input type="checkbox" id="noRepeat" checked> <span>Consigna que sale, consigna que se va de la ruleta (no se repiten).</span></label>
-          <label class="check"><input type="checkbox" id="sound" checked> <span>Sonido (tic-tic y fanfarria).</span></label>
+          <label class="check"><input type="checkbox" id="noRepeat" checked> <span>No repetir consignas.</span></label>
+          <label class="check"><input type="checkbox" id="sound" checked> <span>Sonido.</span></label>
           <div class="row"><button class="btn ghost" id="restart" type="button">Empezar de cero</button></div>
         </div>
       </details>
     </div>
   </div>
-
-  <footer>La Gerencia de Festejos no se hace responsable por velas aromáticas, medias, tazas con frases ni regalos reciclados del año pasado. El pan dulce con fruta abrillantada es cultura y no se discute.</footer>
 </div>
 
 <div class="overlay" id="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="memo" id="memo">
-    <div class="stamp" id="stamp">OBLIGATORIO</div>
-    <div class="mhead">
-      <span><b>Memo interno</b><span id="mNum" style="display:inline"></span></span>
-      <span><b>Para</b><span id="mTo" style="display:inline"></span></span>
-      <span><b>De</b>Gerencia de Festejos</span>
-    </div>
+    <div class="stamp" id="stamp" hidden></div>
+    <div class="mhead"><span id="mTo"></span><span id="mNum" hidden></span></div>
     <h2 id="mTitle"></h2>
     <p class="body" id="mBody"></p>
     <div class="timer" id="timerBox" hidden>
       <span class="t" id="timerT">30</span>
       <button class="btn ghost" id="timerBtn" type="button">Largar cronómetro</button>
     </div>
-    <p class="cc" id="mCc"></p>
+    <p class="cc" id="mCc" hidden></p>
     <div class="row">
-      <button class="btn ok" id="doneBtn" type="button">Cumplida, que pase el siguiente</button>
-      <button class="btn ghost" id="chickenBtn" type="button">Arrugar y girar de nuevo</button>
+      <button class="btn ok" id="doneBtn" type="button">Listo, siguiente</button>
+      <button class="btn ghost" id="chickenBtn" type="button">Girar de nuevo</button>
     </div>
     <p class="shame" id="shame"></p>
   </div>
@@ -349,7 +346,7 @@ var DEFAULTS = [
  ["Robo","Robale el regalo a quien quieras, esté abierto o cerrado. Esa persona se queda con el tuyo."],
  ["Robo a la vista","Podés robar un regalo que ya esté abierto y dejar el tuyo a cambio. Si ninguno te gusta o todavía no hay abiertos, te quedás con el tuyo."],
  ["Cambio obligado","Tenés que cambiar tu regalo con otra persona, sí o sí. Vos elegís con quién."],
- ["A la derecha","Cambiá tu regalo con la persona que tenés a tu derecha. No se discute."],
+ ["A la derecha","Cambiá tu regalo con la persona que tenés a tu derecha."],
  ["Todos rotan","Todos le pasan su regalo a la persona de su izquierda, esté abierto o cerrado. Vos también."],
  ["Cambio ajeno","Elegí a dos personas: se intercambian los regalos entre ellas. Vos te quedás con el tuyo."],
  ["Duelo","Elegí a un rival y jueguen a piedra, papel o tijera. El que gana elige con cuál de los dos regalos se queda."],
@@ -366,7 +363,7 @@ var DEFAULTS = [
  ["Ojos cerrados","Cerrá los ojos y abrí el regalo sin mirar. Tenés que adivinar qué es solo tocándolo. Recién ahí podés mirar."],
  ["Apuestas","Antes de abrir, cada uno dice qué cree que hay adentro del paquete. Abrís. El que más se acercó puede cambiarte el regalo si quiere."],
  ["Otro lo abre","Tapate los ojos y elegí a alguien para que abra tu regalo. Adiviná qué es por las reacciones del grupo."],
- ["Zafaste","Abrí tu regalo tranquilo y mostralo. No pasa nada más: es tuyo, por ahora."]
+ ["Zafaste","Abrí tu regalo y mostralo. No pasa nada más."]
 ];
 var EMOJI = {
  "robo":"🥷","robo a la vista":"👀","cambio obligado":"🔄","a la derecha":"👉","todos rotan":"🌀","cambio ajeno":"🔀",
@@ -378,25 +375,10 @@ function emojiFor(c){
   var m = c.t.match(/^\s*((?:\p{Extended_Pictographic}|️|‍)+)/u);
   return m ? m[1] : (EMOJI[c.t.trim().toLowerCase()] || "🎁");
 }
-var COLORS = ["#ff4901","#f2f2f2","#1a1a1a","#ffe61c","#ff2e93","#19e3ff"];
-var JOKES = [
- "Consultando con Recursos Humanos…","Pidiendo tres presupuestos a Compras…","Esperando que alguien apruebe el ticket…",
- "Reiniciando la impresora, por las dudas…","Buscando una sala de reuniones libre…","Hay fila en el microondas…",
- "Chequeando si ya depositaron el aguinaldo…","Sobornando a la ruleta con pan dulce…","Esto podría haber sido un mail…",
- "Sistemas dice que pruebes apagar y prender…","Alguien dejó el aire en 17…","Elevando el tema a Gerencia…"
-];
-var CCS = [
- "CC: toda la oficina. CCO: tu amigo invisible, que te está mirando.",
- "CC: Recursos Humanos, para que conste en el legajo.",
- "CC: el grupo de WhatsApp sin el jefe.",
- "CC: Sistemas, que igual no lo va a leer.",
- "CC: la persona que siempre se lleva las sobras del catering."
-];
-var SHAMES = [
- "Arrugue asentado en tu legajo. Solo se permite uno por turno.",
- "Recursos Humanos tomó nota. Tu amigo invisible también.",
- "Queda registrado. Se va a mencionar en el brindis."
-];
+var COLORS = ["#1f3fd8","#ffffff","#e8452c","#ffd21f","#121216"];
+var JOKES = ["Girando…"];
+var CCS = [""];
+var SHAMES = ["Ya giraste de nuevo en este turno."];
 var KEY = "ruleta-amigo-invisible-v1";
 var $ = function(id){ return document.getElementById(id); };
 var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -435,10 +417,10 @@ function drawWheel(hi){
   ctx.fillStyle = "#000000"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
   for (i=0;i<n;i++){
     var label = active[i].t.toUpperCase(), fs = size;
-    ctx.font = "400 "+fs+"px 'Bungee','Arial Black',sans-serif";
-    while (ctx.measureText(label).width > maxW && fs > 16){ fs -= 1; ctx.font = "400 "+fs+"px 'Bungee','Arial Black',sans-serif"; }
+    ctx.font = "900 "+fs+"px 'Archivo','Arial Black',sans-serif";
+    while (ctx.measureText(label).width > maxW && fs > 16){ fs -= 1; ctx.font = "900 "+fs+"px 'Archivo','Arial Black',sans-serif"; }
     while (ctx.measureText(label).width > maxW && label.length > 4){ label = label.slice(0,-2).trim()+"…"; }
-    ctx.fillStyle = colorFor(i,n) === "#1a1a1a" ? "#ffffff" : "#000000";
+    ctx.fillStyle = /^#(1f3fd8|121216|e8452c)$/.test(colorFor(i,n)) ? "#ffffff" : "#121216";
     ctx.save(); ctx.translate(c,c); ctx.rotate(i*a + a/2); ctx.fillText(label, r-46, 2); ctx.restore();
   }
   // clavijas
@@ -488,7 +470,7 @@ function confetti(){
   }
   if (!cfRun){ cfRun = true; requestAnimationFrame(cfFrame); }
 }
-var SPARK = ["#ff4901","#ffe61c","#ff2e93","#19e3ff"];
+var SPARK = ["#1f3fd8","#e8452c","#ffd21f","#ffffff"];
 function burst(x,y,count){
   if (reduce) return;
   if (cf.width !== innerWidth || cf.height !== innerHeight){ cf.width = innerWidth; cf.height = innerHeight; }
@@ -527,10 +509,10 @@ function setStatus(html){ $("status").innerHTML = html; }
 function current(){ return state.players.length && state.turn < state.players.length ? state.players[state.turn] : null; }
 function renderTurn(){
   var p = state.players, who = $("who"), next = $("next"), lab = $("turnLab");
-  if (!p.length){ lab.textContent = "Ahora gira"; who.textContent = "El primero que se anime"; next.textContent = "Cargá los nombres abajo si querés que la ruleta arme el orden."; }
-  else if (state.turn >= p.length){ lab.textContent = "Acta de cierre"; who.textContent = "Giraron todos"; next.textContent = "Se levanta la sesión. A brindar."; }
+  if (!p.length){ lab.textContent = "Ahora gira"; who.textContent = "Quien quiera empezar"; next.textContent = "Podés cargar los nombres abajo para sortear el orden."; }
+  else if (state.turn >= p.length){ lab.textContent = "Fin"; who.textContent = "Giraron todos"; next.textContent = ""; }
   else { lab.textContent = "Ahora gira ("+(state.turn+1)+" de "+p.length+")"; who.textContent = p[state.turn];
-    next.textContent = state.turn+1 < p.length ? "Después viene "+p[state.turn+1]+". Andá precalentando." : "Último turno de la noche."; }
+    next.textContent = state.turn+1 < p.length ? "Después: "+p[state.turn+1] : "Último turno."; }
   var ul = $("chips"); ul.textContent = "";
   p.forEach(function(name,i){ var li = document.createElement("li"); li.textContent = name; if (i < state.turn) li.className = "done"; else if (i === state.turn) li.className = "now"; ul.appendChild(li); });
   $("arrN").textContent = state.arr;
@@ -599,7 +581,7 @@ function esc(s){ return String(s).replace(/[&<>"]/g,function(ch){ return {"&":"&
 var tInt = null;
 function openMemo(c){
   $("mNum").textContent = "N.º 2026-" + String(state.memo).padStart(3,"0");
-  $("mTo").textContent = current() || "quien acaba de girar";
+  $("mTo").textContent = current() ? "Para " + current() : "Tu consigna";
   $("mTitle").textContent = c.t; $("mBody").textContent = c.d;
   $("mCc").textContent = CCS[Math.floor(Math.random()*CCS.length)];
   $("stamp").textContent = /zafaste/i.test(c.t) ? "INDULTO" : "OBLIGATORIO";
@@ -608,7 +590,7 @@ function openMemo(c){
   if (m){ box.hidden = false; box.dataset.s = m[1]; $("timerT").textContent = m[1]; $("timerT").className = "t"; $("timerBtn").disabled = false; $("timerBtn").textContent = "Largar cronómetro"; }
   else box.hidden = true;
   $("chickenBtn").disabled = chickened;
-  $("chickenBtn").textContent = chickened ? "Ya arrugaste. Bancátela." : "Arrugar y girar de nuevo";
+  $("chickenBtn").textContent = chickened ? "Ya giraste de nuevo" : "Girar de nuevo";
   $("shame").textContent = chickened ? SHAMES[Math.floor(Math.random()*SHAMES.length)] : "";
   var memo = $("memo"); memo.style.animation = "none"; void memo.offsetWidth; memo.style.animation = "";
   $("overlay").hidden = false; $("doneBtn").focus();
@@ -618,7 +600,7 @@ $("timerBtn").addEventListener("click", function(){
   clearInterval(tInt); el.textContent = s; el.className = "t";
   tInt = setInterval(function(){
     s--; el.textContent = s; if (s <= 5 && s > 0) beep(880,0.08,"square",0.07);
-    if (s <= 0){ clearInterval(tInt); el.textContent = "0"; el.className = "t end"; beep(220,0.9,"sawtooth",0.1); $("timerBtn").textContent = "Tiempo. Soltá el micrófono."; }
+    if (s <= 0){ clearInterval(tInt); el.textContent = "0"; el.className = "t end"; beep(220,0.9,"sawtooth",0.1); $("timerBtn").textContent = "Tiempo"; }
   }, 1000);
 });
 function closeMemo(){ clearInterval(tInt); $("overlay").hidden = true; $("spinBtn").disabled = false; }
@@ -628,13 +610,13 @@ $("doneBtn").addEventListener("click", function(){
   chickened = false; pending = null; save();
   closeMemo(); refreshActive(); drawWheel(); renderTurn();
   var c = current();
-  setStatus(state.players.length && !c ? "Giraron todos. <b>A brindar.</b>" : (c ? "Le toca a <b>"+esc(c)+"</b>. Tocá GIRAR." : "Que pase el siguiente. Tocá <b>GIRAR</b>."));
+  setStatus(state.players.length && !c ? "Giraron todos." : (c ? "Le toca a <b>"+esc(c)+"</b>. Tocá GIRAR." : "Tocá <b>GIRAR</b>."));
   $("spinBtn").focus();
 });
 $("chickenBtn").addEventListener("click", function(){
   if (chickened) return;
   chickened = true; state.arr++; pending = null; save(); renderTurn();
-  closeMemo(); sadTrombone(); setStatus("Arrugue registrado. Girando de nuevo…");
+  closeMemo(); sadTrombone(); setStatus("Girando de nuevo…");
   setTimeout(spin, 900);
 });
 
@@ -662,7 +644,7 @@ function endDrag(){
   if (!drag) return;
   var v = drag.v, stale = performance.now()-drag.t > 140; drag = null;
   if (!stale && Math.abs(v) > 0.2) spin(v > 0 ? 1 : -1, Math.min(1, Math.abs(v)/1.8));
-  else setStatus("Eso fue una caricia. Arrastrá y <b>soltá con ganas</b>.");
+  else setStatus("Arrastrá y soltá más fuerte.");
 }
 cv.addEventListener("pointerup", endDrag);
 cv.addEventListener("pointercancel", endDrag);
@@ -683,7 +665,7 @@ $("sound").addEventListener("change", function(){ state.sound = this.checked; sa
 $("restart").addEventListener("click", function(){
   if (spinning) return;
   state.turn = 0; state.arr = 0; state.used = []; state.memo = 0; chickened = false; save();
-  refreshActive(); drawWheel(); renderTurn(); setStatus("Todo de cero. Tocá <b>GIRAR</b>.");
+  refreshActive(); drawWheel(); renderTurn(); setStatus("Tocá <b>GIRAR</b>.");
 });
 function fillCons(){ $("consTxt").value = allCons().map(function(c){ return c.t+" | "+c.d; }).join("\n"); }
 $("saveCons").addEventListener("click", function(){
@@ -702,39 +684,67 @@ $("resetCons").addEventListener("click", function(){
   $("consMsg").textContent = "Volvieron las consignas originales.";
 });
 
-/* ---------- pared con aerosol ---------- */
+/* ---------- fondo: papel con grano y halo holografico (WebGL) ---------- */
 (function(){
-  var c = $("wall"); if (!c) return; var x = c.getContext("2d");
-  function rnd(seed){ return function(){ seed = (seed*1664525+1013904223)%4294967296; return seed/4294967296; }; }
-  function draw(){
-    var w = c.width = innerWidth, h = c.height = innerHeight, r = rnd(11), i;
-    x.fillStyle = "#0d0d0f"; x.fillRect(0,0,w,h);
-    // ladrillos apenas marcados
-    x.strokeStyle = "rgba(255,255,255,.04)"; x.lineWidth = 2;
-    var bh = 46, bw = 124;
-    for (var row=0,y=0; y<h; y+=bh,row++){
-      x.beginPath(); x.moveTo(0,y); x.lineTo(w,y); x.stroke();
-      for (var bx=(row%2?bw/2:0); bx<w; bx+=bw){ x.beginPath(); x.moveTo(bx,y); x.lineTo(bx,y+bh); x.stroke(); }
-    }
-    // nubes de aerosol con salpicado
-    var cols = ["255,46,147","25,227,255","255,73,1","255,230,28"];
-    [[.95,.06,.42,0],[.03,.95,.4,1],[.6,1.05,.32,2],[.0,.1,.2,3]].forEach(function(s){
-      var cx = w*s[0], cy = h*s[1], R = Math.max(w,h)*s[2], g = x.createRadialGradient(cx,cy,0,cx,cy,R), col = cols[s[3]];
-      g.addColorStop(0,"rgba("+col+",.30)"); g.addColorStop(.5,"rgba("+col+",.09)"); g.addColorStop(1,"rgba("+col+",0)");
-      x.fillStyle = g; x.fillRect(0,0,w,h);
-      for (i=0;i<150;i++){
-        var an = r()*6.283, d = Math.pow(r(),.6)*R*.8, sz = r()*r()*5+.4;
-        x.fillStyle = "rgba("+col+","+(.15+r()*.5)+")"; x.beginPath(); x.arc(cx+Math.cos(an)*d, cy+Math.sin(an)*d, sz, 0, 6.283); x.fill();
-      }
-    });
-    // chorreadas desde arriba
-    x.lineCap = "round";
-    for (i=0;i<8;i++){
-      var dx = r()*w, len = 24+r()*120, col2 = cols[Math.floor(r()*4)];
-      x.strokeStyle = "rgba("+col2+",.5)"; x.lineWidth = 4+r()*7; x.beginPath(); x.moveTo(dx,-12); x.lineTo(dx,len); x.stroke();
-    }
+  var c = $("wall"); if (!c) return;
+  var gl = null;
+  try { gl = c.getContext("webgl", { antialias:false, alpha:false }) || c.getContext("experimental-webgl"); } catch(e){}
+  if (!gl) return;
+  var VS = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+  var FS = [
+    "#ifdef GL_FRAGMENT_PRECISION_HIGH",
+    "precision highp float;",
+    "#else",
+    "precision mediump float;",
+    "#endif",
+    "uniform vec2 R; uniform float T; uniform vec3 W; uniform float E;",
+    "float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}",
+    "float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}",
+    "float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+7.1;a*=.5;}return s;}",
+    "vec3 pal(float t){return .5+.5*cos(6.2832*(t+vec3(0.,.33,.67)));}",
+    "void main(){",
+    "  vec2 px=gl_FragCoord.xy; px.y=R.y-px.y; vec2 uv=px/R.y; float t=T*.025;",
+    // papel: crema, menta palida y manteca que se mueven muy lento
+    "  vec2 q=uv*1.15+vec2(fbm(uv*1.4+t),fbm(uv*1.4-t+4.));",
+    "  float f=fbm(q);",
+    "  vec3 cream=vec3(.945,.933,.902), mint=vec3(.835,.885,.865), butter=vec3(.965,.93,.74);",
+    "  vec3 col=mix(cream,mint,smoothstep(.3,.72,f));",
+    "  col=mix(col,butter,smoothstep(.55,.95,fbm(q*.8+9.))*.65);",
+    // halo holografico alrededor de la ruleta
+    "  vec2 d=px-W.xy; float r=length(d)/max(W.z,1.); float a=atan(d.y,d.x);",
+    "  float ring=smoothstep(.9,1.1,r)*(1.-smoothstep(1.1,1.42+E*.5,r));",
+    "  float sw=fbm(vec2(a*1.6,r*3.)+T*.12);",
+    "  vec3 holo=mix(pal(r*1.3-a*.16+sw*.7+T*(.04+E*.5)),vec3(1.),.3);",
+    "  col=mix(col,holo,ring*(.5+E*.5));",
+    // grano y fibras del papel
+    "  col+=(h(px)-.5)*.05+(n(px*vec2(.9,.11))-.5)*.035;",
+    "  col*=1.-.1*smoothstep(.45,1.2,length(px/R-.5)*1.4);",
+    "  gl_FragColor=vec4(col,1.);",
+    "}"
+  ].join("\n");
+  function sh(type, src){ var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; }
+  var v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, FS); if (!v || !f) return;
+  var pr = gl.createProgram(); gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  gl.useProgram(pr);
+  var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+  var loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  var uR = gl.getUniformLocation(pr,"R"), uT = gl.getUniformLocation(pr,"T"), uW = gl.getUniformLocation(pr,"W"), uE = gl.getUniformLocation(pr,"E");
+  var dpr = 1, E = 0, t0 = performance.now(), stage = $("stage");
+  function size(){ dpr = Math.min(window.devicePixelRatio || 1, 1.5); c.width = Math.round(innerWidth*dpr); c.height = Math.round(innerHeight*dpr); gl.viewport(0,0,c.width,c.height); }
+  size(); addEventListener("resize", function(){ size(); if (reduce) requestAnimationFrame(frame); });
+  function frame(now){
+    var tgt = stage.classList.contains("win") ? 1 : (stage.classList.contains("spinning") ? .55 : 0);
+    E += (tgt-E)*.06;
+    var r = cv.getBoundingClientRect();
+    gl.uniform2f(uR, c.width, c.height); gl.uniform1f(uT, (now-t0)/1000);
+    gl.uniform3f(uW, (r.left+r.width/2)*dpr, (r.top+r.height/2)*dpr, (r.width/2)*dpr); gl.uniform1f(uE, E);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (!reduce) requestAnimationFrame(frame);
   }
-  draw(); var t; addEventListener("resize", function(){ clearTimeout(t); t = setTimeout(draw,150); });
+  requestAnimationFrame(frame);
+  if (reduce) addEventListener("scroll", function(){ requestAnimationFrame(frame); }, { passive:true });
 })();
 
 /* ---------- arranque ---------- */
@@ -742,7 +752,7 @@ $("noRepeat").checked = !!state.noRepeat; $("sound").checked = !!state.sound;
 $("namesTxt").value = state.players.join("\n");
 fillCons(); refreshActive(); drawWheel(); renderTurn();
 if (document.fonts && document.fonts.load){
-  document.fonts.load("400 30px 'Bungee'").then(drawWheel, function(){});
+  document.fonts.load("900 30px 'Archivo'").then(drawWheel, function(){});
   if (document.fonts.ready) document.fonts.ready.then(drawWheel, function(){});
 }
 })();
